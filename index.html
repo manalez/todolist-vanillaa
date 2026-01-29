@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#6366f1">
+    <meta name="description" content="Une todo list progressive web app">
+    
+    <title>Todo List PWA</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%236366f1' width='192' height='192'/><text x='50%' y='50%' font-size='120' fill='white' text-anchor='middle' dy='.3em'>✓</text></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%236366f1' width='192' height='192'/><text x='50%' y='50%' font-size='120' fill='white' text-anchor='middle' dy='.3em'>✓</text></svg>">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>Todo List</h1>
+            <div class="status-bar">
+                <span id="connection-status" class="status online">Online</span>
+                <button id="btn-install" class="btn-install" style="display: none;">Installer</button>
+            </div>
+        </header>
+
+        <!-- Bannière de mise à jour -->
+        <div id="update-banner" class="update-banner" style="display: none;">
+            <p>Une mise à jour est disponible</p>
+            <button id="btn-update" class="btn-update">Mettre à jour</button>
+        </div>
+
+        <!-- Formulaire d'ajout -->
+        <form id="todo-form" class="form">
+            <input 
+                type="text" 
+                id="todo-input" 
+                placeholder="Ajouter une tâche..." 
+                autocomplete="off"
+                required
+            >
+            <button type="submit" class="btn-add">Ajouter</button>
+        </form>
+
+        <!-- Compteur -->
+        <div class="stats">
+            <span id="todo-count">0 tâche</span>
+            <span id="completed-count">0 complétée</span>
+        </div>
+
+        <!-- Liste des tâches -->
+        <main id="todo-list" class="todo-list">
+            <!-- Les tâches seront ajoutées ici dynamiquement -->
+        </main>
+
+        <!-- Message vide -->
+        <div id="empty-state" class="empty-state">
+            <p>Aucune tâche pour le moment</p>
+            <p class="text-small">Ajoute une tâche pour commencer !</p>
+        </div>
+
+        <!-- Bouton pour supprimer toutes les tâches complétées -->
+        <div class="footer-actions">
+            <button id="btn-clear-completed" class="btn-secondary" style="display: none;">
+                Supprimer les complétées
+            </button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>

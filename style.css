@@ -1,0 +1,503 @@
+:root {
+    --primary: #00d4ff;
+    --primary-dark: #0099cc;
+    --success: #00ff88;
+    --danger: #ff3366;
+    --warning: #ffaa00;
+    --dark-bg: #0a0e27;
+    --card-bg: #1a1f3a;
+    --text-primary: #ffffff;
+    --text-secondary: #8892b0;
+    --border-color: #2d3561;
+    --border-radius: 1rem;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #16213e 100%);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Effet background animé */
+html::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 50%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(0, 255, 136, 0.05) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+body.offline {
+    background: linear-gradient(135deg, #1a0f0f 0%, #2a1818 50%, #1f1214 100%);
+}
+
+body.offline::before {
+    background: 
+        radial-gradient(circle at 20% 50%, rgba(255, 51, 102, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(255, 170, 0, 0.05) 0%, transparent 50%);
+}
+
+.container {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 20px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+.header {
+    background: rgba(26, 31, 58, 0.8);
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 30px;
+    margin-bottom: 30px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0, 212, 255, 0.1);
+}
+
+.header h1 {
+    font-size: 36px;
+    margin-bottom: 15px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--success) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.status {
+    padding: 10px 16px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(45, 53, 97, 0.8);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+    transition: var(--transition);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.status.online {
+    background: rgba(0, 255, 136, 0.15);
+    color: var(--success);
+    border-color: var(--success);
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+}
+
+.status.offline {
+    background: rgba(255, 51, 102, 0.15);
+    color: var(--danger);
+    border-color: var(--danger);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; box-shadow: 0 0 20px rgba(255, 51, 102, 0.3); }
+    50% { opacity: 0.7; box-shadow: 0 0 40px rgba(255, 51, 102, 0.5); }
+}
+
+/* Bouton Installation */
+.btn-install {
+    padding: 10px 20px;
+    background: linear-gradient(135deg, var(--primary) 0%, #0099cc 100%);
+    color: var(--dark-bg);
+    border: none;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-install:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 212, 255, 0.5);
+}
+
+.btn-install:active {
+    transform: translateY(0);
+}
+
+/* Bannière de mise à jour */
+.update-banner {
+    background: linear-gradient(135deg, var(--warning) 0%, #ff8800 100%);
+    color: var(--dark-bg);
+    padding: 18px 24px;
+    border-radius: var(--border-radius);
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 8px 25px rgba(255, 170, 0, 0.3);
+    border: 2px solid rgba(255, 170, 0, 0.5);
+}
+
+.update-banner p {
+    margin: 0;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-update {
+    padding: 10px 20px;
+    background: var(--dark-bg);
+    color: var(--warning);
+    border: 2px solid var(--warning);
+    border-radius: 50px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    white-space: nowrap;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-update:hover {
+    background: rgba(255, 170, 0, 0.1);
+}
+
+/* Formulaire */
+.form {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+#todo-input {
+    flex: 1;
+    padding: 14px 20px;
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius);
+    font-size: 16px;
+    transition: var(--transition);
+    background: rgba(26, 31, 58, 0.8);
+    color: var(--text-primary);
+    backdrop-filter: blur(10px);
+}
+
+#todo-input::placeholder {
+    color: var(--text-secondary);
+}
+
+#todo-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+}
+
+.btn-add {
+    padding: 14px 28px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--success) 100%);
+    color: var(--dark-bg);
+    border: none;
+    border-radius: var(--border-radius);
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    white-space: nowrap;
+    box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-add:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 212, 255, 0.5);
+}
+
+.btn-add:active {
+    transform: translateY(0);
+}
+
+/* Stats */
+.stats {
+    display: flex;
+    gap: 20px;
+    padding: 20px 24px;
+    background: rgba(26, 31, 58, 0.8);
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius);
+    margin-bottom: 30px;
+    font-size: 14px;
+    font-weight: 700;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 15px rgba(0, 212, 255, 0.1);
+}
+
+.stats span {
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Liste des tâches */
+.todo-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+    min-height: 200px;
+}
+
+.todo-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 20px;
+    background: rgba(26, 31, 58, 0.8);
+    border: 2px solid var(--border-color);
+    border-left: 4px solid var(--primary);
+    border-radius: var(--border-radius);
+    transition: var(--transition);
+    backdrop-filter: blur(10px);
+}
+
+.todo-item:hover {
+    border-color: var(--primary);
+    box-shadow: 0 8px 25px rgba(0, 212, 255, 0.2);
+    transform: translateX(5px);
+}
+
+.todo-item.completed {
+    border-left-color: var(--success);
+    opacity: 0.6;
+}
+
+.todo-item.completed .todo-text {
+    text-decoration: line-through;
+    color: var(--text-secondary);
+}
+
+.todo-checkbox {
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    cursor: pointer;
+    accent-color: var(--success);
+}
+
+.todo-text {
+    flex: 1;
+    word-break: break-word;
+    color: var(--text-primary);
+    font-size: 15px;
+}
+
+.todo-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-delete {
+    padding: 8px 12px;
+    background: rgba(255, 51, 102, 0.2);
+    color: var(--danger);
+    border: 2px solid var(--danger);
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-size: 14px;
+    transition: var(--transition);
+    font-weight: 700;
+}
+
+.btn-delete:hover {
+    background: var(--danger);
+    color: white;
+    transform: scale(1.1);
+    box-shadow: 0 4px 15px rgba(255, 51, 102, 0.3);
+}
+
+.btn-secondary {
+    padding: 12px 24px;
+    background: rgba(255, 51, 102, 0.2);
+    color: var(--danger);
+    border: 2px solid var(--danger);
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: var(--transition);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-secondary:hover {
+    background: var(--danger);
+    color: white;
+    box-shadow: 0 4px 15px rgba(255, 51, 102, 0.3);
+}
+
+/* État vide */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+.empty-state p {
+    margin: 12px 0;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.empty-state p:first-child {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.empty-state .text-small {
+    font-size: 14px;
+    opacity: 0.8;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Actions du pied de page */
+.footer-actions {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 2px solid var(--border-color);
+    display: flex;
+    justify-content: center;
+}
+
+/* Animations */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideOut {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+}
+
+.todo-item {
+    animation: slideIn 0.4s ease;
+}
+
+/* Toast messages */
+.toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 16px 28px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--success) 100%);
+    color: var(--dark-bg);
+    border-radius: 50px;
+    box-shadow: 0 8px 25px rgba(0, 212, 255, 0.4);
+    z-index: 1000;
+    animation: slideIn 0.4s ease;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: 2px solid var(--primary);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .container {
+        padding: 15px;
+    }
+
+    .header {
+        padding: 20px;
+    }
+
+    .header h1 {
+        font-size: 28px;
+        letter-spacing: 1px;
+    }
+
+    .status-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .status {
+        text-align: center;
+    }
+
+    .form {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .btn-add {
+        width: 100%;
+    }
+
+    .update-banner {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .stats {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .todo-item {
+        flex-wrap: wrap;
+        padding: 15px;
+    }
+
+    .todo-actions {
+        width: 100%;
+        justify-content: flex-end;
+        gap: 10px;
+    }
+
+    .btn-delete {
+        padding: 8px 16px;
+    }
+}
